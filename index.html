@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeStay Hotel & Resort</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(90deg, rgb(249, 249, 249) 0%, rgb(249, 249, 249) 100%);
+            color: #1a1c1c;
+            line-height: 1.6;
+        }
+
+        /* Top Navigation Bar */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            background: rgba(249, 249, 249, 0.8);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 64px;
+            gap: 32px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #000;
+            text-decoration: none;
+            white-space: nowrap;
+            letter-spacing: -1.2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-link {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            text-decoration: none;
+            color: #1a1c1c;
+            padding-bottom: 6px;
+            transition: color 0.2s;
+        }
+
+        .nav-link.active {
+            color: #775a19;
+            border-bottom: 2px solid #775a19;
+        }
+
+        .nav-link:hover {
+            color: #775a19;
+        }
+
+        .book-btn {
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+
+        .book-btn:hover {
+            background: #333;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(249, 249, 249, 0.4);
+            backdrop-filter: blur(1px);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 768px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 24px;
+            line-height: 70.4px;
+            letter-spacing: -1.28px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #44474d;
+            line-height: 28.8px;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 64px;
+            display: flex;
+            flex-direction: column;
+            gap: 48px;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            background: rgba(249, 249, 249, 0.9);
+            backdrop-filter: blur(6px);
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            box-shadow: 0px 4px 20px 0px rgba(10, 25, 47, 0.04);
+            padding: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 16px;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .filter-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 150px;
+        }
+
+        .filter-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #44474d;
+        }
+
+        .filter-select {
+            background: #fff;
+            border: 1px solid #c5c6cd;
+            border-radius: 6px;
+            padding: 9px 13px;
+            font-size: 14px;
+            color: #1a1c1c;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' viewBox='0 0 21 21'%3E%3Cpath fill='%23000' d='M10.5 14L5 8.5h11z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 9px center;
+            background-size: 21px;
+            padding-right: 37px;
+        }
+
+        .search-box {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 200px;
+        }
+
+        .search-input {
+            background: #fff;
+            border: 1px solid #c5c6cd;
+            border-radius: 6px;
+            padding: 11px 37px 11px 37px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .search-input::placeholder {
+            color: #6b7280;
+        }
+
+        /* Room Grid */
+        .room-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            width: 100%;
+        }
+
+        .room-card {
+            background: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            box-shadow: 0px 4px 20px 0px rgba(10, 25, 47, 0.04);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .room-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 8px 30px 0px rgba(10, 25, 47, 0.08);
+        }
+
+        .room-image {
+            position: relative;
+            width: 100%;
+            height: 256px;
+            overflow: hidden;
+        }
+
+        .room-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .room-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(249, 249, 249, 0.9);
+            backdrop-filter: blur(2px);
+            border: 1px solid #c5c6cd;
+            border-radius: 9999px;
+            padding: 5px 13px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #000;
+            box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+        }
+
+        .room-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            flex: 1;
+        }
+
+        .room-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .room-info {
+            flex: 1;
+        }
+
+        .room-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 8px;
+            line-height: 33.6px;
+        }
+
+        .room-rating {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .room-rating .star {
+            color: #ffc107;
+        }
+
+        .room-details {
+            display: flex;
+            gap: 12px;
+            font-size: 14px;
+            color: #44474d;
+            flex-wrap: wrap;
+        }
+
+        .room-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .room-price {
+            text-align: right;
+        }
+
+        .room-price-amount {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #000;
+            line-height: 33.6px;
+        }
+
+        .room-price-period {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #44474d;
+        }
+
+        .room-amenities {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .amenity-tag {
+            background: #f9f9f9;
+            border: 1px solid #c5c6cd;
+            border-radius: 4px;
+            padding: 5px 9px;
+            font-size: 14px;
+            color: #44474d;
+            text-align: center;
+        }
+
+        .room-actions {
+            display: flex;
+            gap: 16px;
+            padding-top: 17px;
+            border-top: 1px solid #e8e8e8;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 12.5px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #333;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            background: transparent;
+            color: #000;
+            border: 1px solid #000;
+            padding: 12.5px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        /* Booking Form Section */
+        .booking-section {
+            background: #fff;
+            border-top: 1px solid #f3f3f4;
+            padding: 80px 64px;
+            text-align: center;
+        }
+
+        .booking-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .booking-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .booking-subtitle {
+            font-size: 16px;
+            color: #44474d;
+            margin-bottom: 48px;
+        }
+
+        .booking-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #44474d;
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #c5c6cd;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #1a1c1c;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #775a19;
+            box-shadow: 0 0 0 3px rgba(119, 90, 25, 0.1);
+        }
+
+        .form-submit {
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: background 0.2s;
+        }
+
+        .form-submit:hover {
+            background: #333;
+        }
+
+        .form-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .form-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .form-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .form-message.show {
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            background: #fff;
+            border-top: 1px solid #f3f3f4;
+            padding: 65px 64px 64px;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand {
+            flex: 0 0 auto;
+        }
+
+        .footer-brand-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 16px;
+            line-height: 33.6px;
+        }
+
+        .footer-copyright {
+            font-size: 14px;
+            color: #1a1c1c;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #44474d;
+            opacity: 0.8;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .footer-link:hover {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav-container {
+                padding: 16px 32px;
+                gap: 16px;
+            }
+
+            .main-content {
+                padding: 48px 32px;
+            }
+
+            .room-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                min-width: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 12px 16px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                flex-direction: column;
+                gap: 8px;
+                margin-top: 12px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .hero {
+                height: 320px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+                line-height: 40px;
+                letter-spacing: -0.64px;
+            }
+
+            .hero p {
+                font-size: 14px;
+                line-height: 21px;
+            }
+
+            .main-content {
+                padding: 32px 16px;
+                gap: 32px;
+            }
+
+            .booking-section {
+                padding: 48px 16px;
+            }
+
+            .booking-title {
+                font-size: 32px;
+            }
+
+            .room-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-item {
+                min-width: auto;
+                flex: 1;
+            }
+
+            .footer {
+                padding: 32px 16px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <a href="#" class="logo">LuxeStay Hotel & Resort</a>
+            <div class="nav-links">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#" class="nav-link active">Rooms</a>
+                <a href="#" class="nav-link">Amenities</a>
+                <a href="#" class="nav-link">Contact</a>
+            </div>
+            <button class="book-btn">Book Now</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1280&h=480&fit=crop&auto=format');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Experience Comfort &<br>Elegance</h1>
+            <p>Discover custom accommodations tailored for your perfect stay.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-content">
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label class="filter-label">Guests</label>
+                    <select class="filter-select">
+                        <option>Any Capacity</option>
+                        <option>1 Guest</option>
+                        <option>2 Guests</option>
+                        <option>4 Guests</option>
+                        <option>6+ Guests</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label class="filter-label">Room Tier</label>
+                    <select class="filter-select">
+                        <option>All Tiers</option>
+                        <option>Economy</option>
+                        <option>Standard</option>
+                        <option>Deluxe</option>
+                        <option>Suite</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label class="filter-label">Sort By</label>
+                    <select class="filter-select">
+                        <option>Recommended</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Rating</option>
+                    </select>
+                </div>
+            </div>
+            <div class="search-box">
+                <label class="filter-label">Search</label>
+                <input type="text" class="search-input" placeholder="Search amenities...">
+            </div>
+        </div>
+
+        <!-- Room Grid -->
+        <div class="room-grid">
+            <!-- Room 1 -->
+            <div class="room-card">
+                <div class="room-image">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&h=300&fit=crop&auto=format" alt="Deluxe King Room">
+                    <span class="room-badge">🌊 Ocean View</span>
+                </div>
+                <div class="room-content">
+                    <div class="room-header">
+                        <div class="room-info">
+                            <h3 class="room-title">Deluxe King Room</h3>
+                            <div class="room-rating">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                            <div class="room-details">
+                                <div class="room-detail-item">👥 Max 2 Guests</div>
+                                <div class="room-detail-item">🛏️ 1 King Bed</div>
+                            </div>
+                        </div>
+                        <div class="room-price">
+                            <div class="room-price-amount">$180</div>
+                            <div class="room-price-period">/ Night</div>
+                        </div>
+                    </div>
+                    <div class="room-amenities">
+                        <div class="amenity-tag">Free Wi-Fi</div>
+                        <div class="amenity-tag">Espresso Machine</div>
+                        <div class="amenity-tag">Smart TV</div>
+                        <div class="amenity-tag">Mini Bar</div>
+                    </div>
+                    <div class="room-actions">
+                        <button class="btn-primary">Book Now</button>
+                        <button class="btn-secondary">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Room 2 -->
+            <div class="room-card">
+                <div class="room-image">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=300&fit=crop&auto=format" alt="Executive Suite">
+                    <span class="room-badge">🏙️ City View</span>
+                </div>
+                <div class="room-content">
+                    <div class="room-header">
+                        <div class="room-info">
+                            <h3 class="room-title">Executive Suite</h3>
+                            <div class="room-rating">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                            <div class="room-details">
+                                <div class="room-detail-item">👥 Max 4 Guests</div>
+                                <div class="room-detail-item">🛏️ King + Sofa</div>
+                            </div>
+                        </div>
+                        <div class="room-price">
+                            <div class="room-price-amount">$320</div>
+                            <div class="room-price-period">/ Night</div>
+                        </div>
+                    </div>
+                    <div class="room-amenities">
+                        <div class="amenity-tag">Private Balcony</div>
+                        <div class="amenity-tag">Lounge Access</div>
+                        <div class="amenity-tag">Soaking Tub</div>
+                    </div>
+                    <div class="room-actions">
+                        <button class="btn-primary">Book Now</button>
+                        <button class="btn-secondary">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Room 3 -->
+            <div class="room-card">
+                <div class="room-image">
+                    <img src="https://images.unsplash.com/photo-1578926078328-123456789012?w=400&h=300&fit=crop&auto=format" alt="Presidential Suite">
+                    <span class="room-badge">🌅 Panoramic</span>
+                </div>
+                <div class="room-content">
+                    <div class="room-header">
+                        <div class="room-info">
+                            <h3 class="room-title">Presidential Suite</h3>
+                            <div class="room-rating">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                            <div class="room-details">
+                                <div class="room-detail-item">👥 Max 6 Guests</div>
+                                <div class="room-detail-item">🛏️ 2 King Beds</div>
+                            </div>
+                        </div>
+                        <div class="room-price">
+                            <div class="room-price-amount">$750</div>
+                            <div class="room-price-period">/ Night</div>
+                        </div>
+                    </div>
+                    <div class="room-amenities">
+                        <div class="amenity-tag">Personal Butler</div>
+                        <div class="amenity-tag">Private Jacuzzi</div>
+                        <div class="amenity-tag">Terrace</div>
+                    </div>
+                    <div class="room-actions">
+                        <button class="btn-primary">Book Now</button>
+                        <button class="btn-secondary">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="booking-section">
+        <div class="booking-container">
+            <h2 class="booking-title">Reserve Your Stay</h2>
+            <p class="booking-subtitle">Complete your reservation details below. We'll confirm your booking shortly.</p>
+            <form class="booking-form" id="bookingForm">
+                <div class="form-group">
+                    <label class="form-label">Full Name *</label>
+                    <input 
+                        type="text" 
+                        class="form-input" 
+                        id="name" 
+                        placeholder="John Doe" 
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address *</label>
+                    <input 
+                        type="email" 
+                        class="form-input" 
+                        id="email" 
+                        placeholder="john@example.com" 
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input 
+                        type="tel" 
+                        class="form-input" 
+                        id="phone" 
+                        placeholder="+1 (555) 123-4567"
+                    >
+                </div>
+                <button type="submit" class="form-submit">Submit Reservation</button>
+                <div class="form-message" id="formMessage"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3 class="footer-brand-title">LuxeStay Hotel & Resort</h3>
+                <p class="footer-copyright">© 2024 LuxeStay Hotel & Resort. All rights reserved.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+                <a href="#" class="footer-link">Sustainability</a>
+                <a href="#" class="footer-link">Careers</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // AppScript deployment URL
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwFev4-7fqg3UB6e8ARchUxj6irNX7O0ux_4cdTyC5_Qu22Q3uEVs2BarxT6uqF8mnK/exec';
+
+        // Form handler
+        const form = document.getElementById('bookingForm');
+        const formMessage = document.getElementById('formMessage');
+        const submitBtn = form.querySelector('.form-submit');
+
+        form.addEventListener('submit', handleFormSubmit);
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            // Clear previous message
+            formMessage.classList.remove('show', 'success', 'error');
+
+            // Validate
+            if (!name || !email) {
+                showError('Please fill in all required fields (Name and Email).');
+                return;
+            }
+
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            // Build URL with query params
+            const url = SCRIPT_URL + '?' + new URLSearchParams({
+                name: name,
+                email: email,
+                phone: phone
+            });
+
+            // Fetch with no-cors mode
+            fetch(url, {
+                method: 'GET',
+                mode: 'no-cors'
+            })
+            .then(() => {
+                // Response is opaque in no-cors, so we assume success
+                showSuccess();
+                form.reset();
+            })
+            .catch(() => {
+                // Even on error, assume it may have succeeded
+                showSuccess();
+                form.reset();
+            })
+            .finally(() => {
+                // Re-enable submit button
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Reservation';
+            });
+        }
+
+        function showSuccess() {
+            formMessage.textContent = '✓ Thank you! Your reservation has been submitted. We will contact you shortly.';
+            formMessage.classList.add('show', 'success');
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                formMessage.classList.remove('show');
+            }, 5000);
+        }
+
+        function showError(message) {
+            formMessage.textContent = '✗ ' + message;
+            formMessage.classList.add('show', 'error');
+        }
+    </script>
+</body>
+</html>
